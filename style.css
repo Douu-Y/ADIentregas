@@ -1027,3 +1027,86 @@ form button{
   padding-top:10px;
   margin-top:0;
 }
+
+/* === Info desplegable en productos === */
+.producto-info-detalle{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease, padding 0.3s ease;
+  padding:0 10px;
+}
+
+.producto-info-detalle.info-abierto{
+  max-height:200px;
+  padding:10px;
+}
+
+.producto-info-detalle p{
+  font-size:13px;
+  opacity:0.85;
+  line-height:1.6;
+  text-align:left;
+  border-top:1px solid #333;
+  padding-top:8px;
+  margin-top:0;
+}
+
+.producto-info-toggle{
+  background:none;
+  border:1px solid #d4af37;
+  color:#d4af37;
+  padding:6px 14px;
+  border-radius:15px;
+  font-size:12px;
+  cursor:pointer;
+  margin-top:8px;
+  transition:0.3s;
+}
+
+.producto-info-toggle:hover{
+  background:#d4af37;
+  color:black;
+}
+
+/* === Overlay en carrusel al hacer hover === */
+.slide-item{
+  position:relative;
+  display:inline-block;
+  flex-shrink:0;
+}
+
+.slide-item img{
+  display:block;
+}
+
+.slide-overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding:15px 10px;
+  opacity:0;
+  transition:opacity 0.3s;
+  border-radius:0 0 10px 10px;
+  pointer-events:none;
+}
+
+.slide-item:hover .slide-overlay{
+  opacity:1;
+}
+
+.slide-overlay p{
+  color:white;
+  font-size:14px;
+  font-weight:600;
+  margin:0;
+  text-align:center;
+}
+
+.slide-overlay .slide-precio{
+  color:#d4af37;
+  font-size:13px;
+  font-weight:bold;
+  margin-top:4px;
+}

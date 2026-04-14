@@ -1,17 +1,17 @@
 // lista de objetos
 var productos = [
-  { id:1, nombre:"Buzo deportivo", precio:89900, imagen:"IMG/bgvbff.jpeg", categoria:"hombres", tag:"hot" },
-  { id:2, nombre:"Chaqueta urbana", precio:74900, imagen:"IMG/yumy.jpeg", categoria:"hombres" },
-  { id:3, nombre:"Sudadera", precio:49900, precioAntes:64900, imagen:"IMG/ghngh.jpeg", categoria:"hombres", tag:"descuento" },
-  { id:4, nombre:"Pijama", precio:129900, imagen:"IMG/jj.jpeg", categoria:"mujeres", tag:"hot" },
-  { id:5, nombre:"Conjunto", precio:69900, imagen:"IMG/rbeb.jpeg", categoria:"mujeres" },
-  { id:6, nombre:"Camisa", precio:59900, precioAntes:79900, imagen:"IMG/WhatsApp Image 2026-03-19 at 6.04.51 AM.jpeg", categoria:"mujeres", tag:"descuento" },
-  { id:7, nombre:"Conjunto", precio:94900, imagen:"IMG/tbrtbrtbrtb.jpeg", categoria:"mujeres", tag:"hot" },
-  { id:8, nombre:"Pijama", precio:79900, imagen:"IMG/ikjas.jpeg", categoria:"mujeres" },
-  { id:9, nombre:"Pijama", precio:44900, imagen:"IMG/osid.jpeg", categoria:"Mujeres" },
-  { id:10, nombre:"Conjunto", precio:134900, precioAntes:159900, imagen:"IMG/WhatsApp Image 2026-03-19 at 6.04.50 AM.jpeg", categoria:"mujeres", tag:"descuento" },
-  { id:11, nombre:"Buzo oversize", precio:54900, imagen:"IMG/uik.jpeg", categoria:"hombres", tag:"hot" },
-  { id:12, nombre:"Conjunto", precio:44900, imagen:"IMG/ggnf.jpeg", categoria:"mujeres" }
+  { id:1, nombre:"Buzo deportivo", precio:89900, imagen:"IMG/bgvbff.jpeg", categoria:"hombres", tag:"hot", descripcion:"Buzo deportivo de alta calidad, ideal para entrenamientos y uso diario. Tela suave y transpirable con ajuste cómodo." },
+  { id:2, nombre:"Chaqueta urbana", precio:74900, imagen:"IMG/yumy.jpeg", categoria:"hombres", descripcion:"Chaqueta urbana moderna con diseño versátil. Perfecta para cualquier ocasión, ligera y resistente al viento." },
+  { id:3, nombre:"Sudadera", precio:49900, precioAntes:64900, imagen:"IMG/ghngh.jpeg", categoria:"hombres", tag:"descuento", descripcion:"Sudadera cómoda y abrigada con capucha. Material premium que mantiene su forma lavado tras lavado." },
+  { id:4, nombre:"Pijama", precio:129900, imagen:"IMG/jj.jpeg", categoria:"mujeres", tag:"hot", descripcion:"Pijama elegante y ultra cómoda para mujer. Tela suave al tacto, perfecta para descansar con estilo." },
+  { id:5, nombre:"Conjunto", precio:69900, imagen:"IMG/rbeb.jpeg", categoria:"mujeres", descripcion:"Conjunto casual femenino de dos piezas. Diseño moderno y colores vibrantes para el día a día." },
+  { id:6, nombre:"Camisa", precio:59900, precioAntes:79900, imagen:"IMG/WhatsApp Image 2026-03-19 at 6.04.51 AM.jpeg", categoria:"mujeres", tag:"descuento", descripcion:"Camisa femenina con corte estilizado. Tela fresca y cómoda, ideal para climas cálidos." },
+  { id:7, nombre:"Conjunto", precio:94900, imagen:"IMG/tbrtbrtbrtb.jpeg", categoria:"mujeres", tag:"hot", descripcion:"Conjunto deportivo premium para mujer. Diseño exclusivo con materiales de alta calidad y ajuste perfecto." },
+  { id:8, nombre:"Pijama", precio:79900, imagen:"IMG/ikjas.jpeg", categoria:"mujeres", descripcion:"Pijama cómoda y moderna con estampado único. Material suave y duradero para noches de descanso." },
+  { id:9, nombre:"Pijama", precio:44900, imagen:"IMG/osid.jpeg", categoria:"Mujeres", descripcion:"Pijama ligera y fresca, ideal para toda temporada. Diseño juvenil y colores atractivos." },
+  { id:10, nombre:"Conjunto", precio:134900, precioAntes:159900, imagen:"IMG/WhatsApp Image 2026-03-19 at 6.04.50 AM.jpeg", categoria:"mujeres", tag:"descuento", descripcion:"Conjunto completo de alta gama con acabados premium. Incluye top y pantalón con diseño exclusivo." },
+  { id:11, nombre:"Buzo oversize", precio:54900, imagen:"IMG/uik.jpeg", categoria:"hombres", tag:"hot", descripcion:"Buzo oversize de tendencia urbana. Amplio y cómodo, perfecto para un look relajado y moderno." },
+  { id:12, nombre:"Conjunto", precio:44900, imagen:"IMG/ggnf.jpeg", categoria:"mujeres", descripcion:"Conjunto casual para mujer con diseño fresco y juvenil. Cómodo para el uso diario." }
 ];
 
 
@@ -27,13 +27,34 @@ function crearTarjeta(p) {
     precioAntes = '<p class="precio-antes">' + formatearPrecio(p.precioAntes) + '</p>';
   }
 
+  var infoDetalle = '';
+  if (p.descripcion) {
+    infoDetalle = '<div class="producto-info-detalle" id="info-' + p.id + '">' +
+      '<p>' + p.descripcion + '</p>' +
+      '</div>' +
+      '<button class="producto-info-toggle" onclick="event.stopPropagation(); toggleInfo(' + p.id + ', this)">Ver más información ▼</button>';
+  }
+
   return '<div class="producto">' +
     '<img src="' + p.imagen + '" alt="' + p.nombre + '">' +
     '<p>' + p.nombre + '</p>' +
     '<p class="precio">' + formatearPrecio(p.precio) + '</p>' +
     precioAntes +
+    infoDetalle +
     '<button onclick="agregarAlCarrito(' + p.id + ')">Agregar al carrito</button>' +
     '</div>';
+}
+
+function toggleInfo(id, btn) {
+  var detalle = document.getElementById("info-" + id);
+  if (detalle.classList.contains("info-abierto")) {
+    detalle.classList.remove("info-abierto");
+    btn.textContent = "Ver más información ▼";
+  } else {
+    detalle.classList.remove("info-abierto");
+    detalle.classList.add("info-abierto");
+    btn.textContent = "Ocultar información ▲";
+  }
 }
 
 
