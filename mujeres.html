@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADI Entregas - Colección para Mujeres. Estilo y elegancia.">
+  <title>Mujeres — ADI Entregas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="top-banner">
+    <span class="scroll-text">ENVÍO GRATIS en compras superiores a $150.000 &nbsp;•&nbsp; Nuevas colecciones disponibles &nbsp;•&nbsp; ENVÍO GRATIS en compras superiores a $150.000</span>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="ADI Entregas"></a>
+      <nav class="nav-desktop">
+        <a href="index.html">Inicio</a>
+        <a href="hombres.html">Hombres</a>
+        <a href="mujeres.html">Mujeres</a>
+        <a href="sale.html">Sale</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="header-icons">
+        <button>🔍</button>
+        <button>👤</button>
+        <button>🛒<span class="cart-badge">0</span></button>
+      </div>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="index.html">Inicio</a>
+      <a href="hombres.html">Hombres</a>
+      <a href="mujeres.html">Mujeres</a>
+      <a href="sale.html">Sale</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Mujeres</h1>
+      <p>Estilo y elegancia para la mujer moderna.</p>
+    </div>
+    <div class="products-grid" id="mujeres-products"></div>
+    <div style="height: 4rem;"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="ADI Entregas">
+          <p>Tu destino de moda urbana. Estilo, calidad y tendencia en cada prenda.</p>
+          <div class="footer-social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Twitter</a></div>
+        </div>
+        <div>
+          <h4 class="text-gold">Categorías</h4>
+          <ul><li><a href="hombres.html">Hombres</a></li><li><a href="mujeres.html">Mujeres</a></li><li><a href="sale.html">Sale</a></li></ul>
+        </div>
+        <div>
+          <h4 class="text-gold">Información</h4>
+          <ul><li><a href="#">Sobre nosotros</a></li><li><a href="#">Política de envíos</a></li><li><a href="#">Devoluciones</a></li><li><a href="#">Términos y condiciones</a></li></ul>
+        </div>
+        <div>
+          <h4 class="text-gold">Contacto</h4>
+          <ul><li>📞 +57 300 123 4567</li><li>✉️ info@adientregas.com</li><li>📍 Bogotá, Colombia</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="line-gold"></div>
+    <div class="footer-bottom">© 2026 ADI Entregas. Todos los derechos reservados.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('mujeres-products', p => p.category === 'mujeres');
+    });
+  </script>
+</body>
+</html>

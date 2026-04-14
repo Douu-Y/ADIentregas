@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADIentregas - Buscar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <img src="IMG/logo.png" alt="ADIentregas">
+      <h1>ADIentregas</h1>
+    </div>
+
+    <button class="hamburguesa" onclick="toggleMenu()">☰</button>
+
+    <nav id="menu">
+      <ul>
+        <li><a href="index.html"><svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M9 21V12h6v9"/></svg><span class="nav-texto">Inicio</span></a></li>
+        <li><a href="buscar.html" class="active"><svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><span class="nav-texto">Buscar</span></a></li>
+        <li><a href="nosotros.html"><svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="nav-texto">Nosotros</span></a></li>
+        <li><a href="contacto.html"><svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg><span class="nav-texto">Contacto</span></a></li>
+        <li><a href="carrito.html"><svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nav-texto">Carrito</span><span class="cart-badge" id="cart-badge">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="pagina">
+    <h2>Buscar productos</h2>
+    <input type="text" placeholder="Buscar..." class="buscador" id="buscador" oninput="buscarProductos()">
+    <p id="resultados-texto"></p>
+    <div class="grid" id="resultados-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid-nuevo">
+      <div class="footer-col-nuevo"><h4>ADIentregas</h4><p>Tu destino de moda urbana.</p></div>
+      <div class="footer-col-nuevo"><h4>Enlaces</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-col-nuevo"><h4>Contacto</h4><p>📞 +57 300 123 4567</p><p>✉️ info@adientregas.com</p><p>📍 Bogotá, Colombia</p></div>
+      <div class="footer-col-nuevo"><h4>Síguenos</h4><div class="redes-sociales"><a href="https://www.instagram.com/adientregas" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.08 4.08 0 0 1 1.47.957c.453.453.78.898.957 1.47.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.08 4.08 0 0 1-.957 1.47 4.08 4.08 0 0 1-1.47.957c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.08 4.08 0 0 1-1.47-.957 4.08 4.08 0 0 1-.957-1.47c-.163-.46-.35-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.08 4.08 0 0 1 .957-1.47A4.08 4.08 0 0 1 5.063 2.293c.46-.163 1.26-.35 2.43-.403C8.759 2.175 9.139 2.163 12 2.163M12 0C8.741 0 8.333.014 7.053.072 5.775.13 4.902.333 4.14.63a6.21 6.21 0 0 0-2.247 1.463A6.21 6.21 0 0 0 .43 4.34C.133 5.102-.07 5.975.072 7.053.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.058 1.278.261 2.15.558 2.913a6.21 6.21 0 0 0 1.463 2.247 6.21 6.21 0 0 0 2.247 1.463c.762.297 1.636.5 2.913.558C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.278-.058 2.15-.261 2.913-.558a6.21 6.21 0 0 0 2.247-1.463 6.21 6.21 0 0 0 1.463-2.247c.297-.762.5-1.636.558-2.913.058-1.28.072-1.688.072-4.948s-.014-3.668-.072-4.948c-.058-1.278-.261-2.15-.558-2.913a6.21 6.21 0 0 0-1.463-2.247A6.21 6.21 0 0 0 19.86.63C19.098.333 18.225.13 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="https://www.facebook.com/adientregas" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.025 4.388 11.02 10.125 11.927v-8.437H7.078v-3.49h3.047V9.41c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796v8.437C19.612 23.093 24 18.098 24 12.073z"/></svg></a><a href="https://wa.me/573001234567" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a></div></div>
+    </div>
+    <div class="footer-linea"></div>
+    <p>© 2026 ADIentregas - Todos los derechos reservados</p>
+  </footer>
+
+  <a href="https://wa.me/573001234567" target="_blank" class="whatsapp-float"><svg viewBox="0 0 32 32" width="30" height="30" fill="white"><path d="M16.004 0C7.164 0 .004 7.16.004 16c0 2.82.736 5.572 2.132 7.996L.004 32l8.24-2.1A15.94 15.94 0 0 0 16.004 32C24.844 32 32 24.84 32 16S24.844 0 16.004 0zm0 29.12a13.08 13.08 0 0 1-7.056-2.06l-.504-.3-4.892 1.248 1.3-4.736-.34-.536A13.04 13.04 0 0 1 2.884 16c0-7.24 5.88-13.12 13.12-13.12S29.12 8.76 29.12 16s-5.876 13.12-13.116 13.12zm7.2-9.828c-.396-.2-2.34-1.156-2.704-1.288-.364-.132-.628-.2-.892.2s-1.024 1.288-1.256 1.552-.464.3-.86.1c-.396-.2-1.672-.616-3.184-1.964-1.176-1.048-1.972-2.344-2.204-2.74-.232-.396-.024-.608.176-.808.18-.18.396-.464.596-.696.2-.232.264-.396.396-.66.132-.264.068-.496-.032-.696-.1-.2-.892-2.148-1.22-2.944-.324-.776-.652-.672-.892-.684l-.76-.012c-.264 0-.692.1-1.056.496-.364.396-1.392 1.36-1.392 3.316s1.424 3.844 1.624 4.108c.2.264 2.804 4.28 6.792 6.004.948.412 1.688.656 2.264.84.952.3 1.82.26 2.504.156.764-.116 2.34-.956 2.672-1.88.332-.924.332-1.716.232-1.88-.1-.164-.364-.264-.76-.464z"/></svg></a>
+  <div class="modal-overlay" id="modal-alerta" onclick="cerrarAlertaFuera(event)"><div class="modal-content modal-alerta-content"><div class="modal-alerta-icono">✓</div><p id="modal-alerta-texto"></p><button onclick="cerrarAlerta()">Aceptar</button></div></div>
+
+  <script src="script.js"></script>
+  <script>
+    function buscarProductos() {
+      var texto = document.getElementById("buscador").value.toLowerCase();
+      var grid = document.getElementById("resultados-grid");
+      var info = document.getElementById("resultados-texto");
+
+      if (texto.trim() === "") {
+        grid.innerHTML = "";
+        info.textContent = "";
+        return;
+      }
+
+      var encontrados = productos.filter(function(p) {
+        return p.nombre.toLowerCase().includes(texto);
+      });
+
+      info.textContent = encontrados.length + " resultado(s) encontrado(s)";
+      grid.innerHTML = "";
+      encontrados.forEach(function(p) {
+        grid.innerHTML += crearTarjeta(p);
+      });
+    }
+  </script>
+</body>
+</html>
